@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐灯塔 · Tide Lanterns</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◇</span>
+      <div>
+        <h1>潮汐灯塔</h1>
+        <p class="tagline">TIDE LANTERNS · a spot the difference hunt</p>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">场景 SCENE</span><strong id="sceneLabel">1 / 3</strong></div>
+      <div class="hud-item"><span class="hud-label">剩余 LEFT</span><strong id="remaining" class="remaining">6</strong></div>
+      <div class="hud-item"><span class="hud-label">用时 TIME</span><strong id="timer">00:00</strong></div>
+      <div class="hud-item"><span class="hud-label">提示 HINTS</span><strong id="hints">3</strong></div>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Two nearly identical lantern scenes">
+    <div class="panel">
+      <div class="panel-title"><span class="panel-dot"></span> 原景 ORIGINAL</div>
+      <canvas id="leftCanvas" width="560" height="360" aria-label="Original scene"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span class="panel-dot warm"></span> 潮影 TIDAL COPY</div>
+      <canvas id="rightCanvas" width="560" height="360" aria-label="Scene with differences"></canvas>
+    </div>
+  </section>
+
+  <footer class="controls">
+    <div class="tip" id="tip">点击右图中与左图不同的地方。键盘：H 提示 · N 下一幕 · R 重开</div>
+    <div class="buttons">
+      <button id="hintBtn" type="button">提示 <kbd>H</kbd></button>
+      <button id="nextBtn" type="button" hidden>下一幕 <kbd>N</kbd></button>
+      <button id="restartBtn" type="button" class="ghost">重开 <kbd>R</kbd></button>
+    </div>
+    <div class="progress"><div id="progressFill"></div></div>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
